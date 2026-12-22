@@ -13,8 +13,61 @@ include(GNUCompilerWarnings)
 include(TICompilerWarnings)
 include(ToolchainFeatures)
 
-set(UFW_ENABLE_COVERAGE OFF CACHE BOOL
-  "Enable coverage tracking in toolchain")
+set(UFW_ENABLE_COVERAGE OFF CACHE BOOL "Enable coverage tracking in toolchain")
+
+function(ufw_setup_libc_embedded outvar)
+  if (${CMAKE_SYSTEM_PROCESSOR} STREQUAL native)
+    set(${outvar} host PARENT_SCOPE)
+    return()
+  endif()
+
+  if (${COMPILER_API} STREQUAL "ti")
+    set(${outvar} ti-libc PARENT_SCOPE)
+    return()
+  endif()
+
+  check_include_file(picolibc.h HAVE_PICOLIBC_H)
+  check_include_file(_newlib_version.h HAVE_NEWLIB_VERSION_H)
+
+  if (HAVE_PICOLIBC_H AND HAVE_NEWLIB_VERSION_H)
+    # Found both. Not quite sure on how to handle this, yet.
+    message(FATAL_ERROR "Ambiguous C library configuration")
+  elseif (HAVE_PICOLIBC_H)
+    set(${outvar} picolibc PARENT_SCOPE)
+  elseif (HAVE_NEWLIB_VERSION_H)
+    set(${outvar} newlib PARENT_SCOPE)
+  else()
+    set(${outvar} unknown PARENT_SCOPE)
+  endif()
+endfunction()
+
+function(ufw_setup_libc_host outvar)
+  set(${outvar} host PARENT_SCOPE)
+endfunction()
+
+function(ufw_setup_libc_zephyr outvar)
+  if (CONFIG_MINIMAL_LIBC)
+    set(${outvar} zephyr-libc PARENT_SCOPE)
+  elseif (CONFIG_PICOLIBC)
+    set(${outvar} picolibc PARENT_SCOPE)
+  elseif (CONFIG_NEWLIB_LIBC)
+    set(${outvar} newlib PARENT_SCOPE)
+  else()
+    set(${outvar} zephyr-unknown PARENT_SCOPE)
+  endif()
+endfunction()
+
+function(ufw_initialise_libc outvar)
+    if (ZEPHYR_BASE)
+        ufw_setup_libc_zephyr(${outvar})
+    elseif (CMAKE_CROSSCOMPILING)
+        ufw_setup_libc_embedded(${outvar})
+    else()
+        ufw_setup_libc_host(${outvar})
+    endif()
+    message(STATUS "C Standard Library Variant: ${${outvar}}")
+    set(${outvar} ${${outvar}} PARENT_SCOPE)
+endfunction()
 
 function(ufw_toolchain_id_adjust compiler outvar)
   if (${compiler} STREQUAL gnu)
@@ -173,6 +226,11 @@ macro(initialise_toolchain)
     # and stuff that depends on it cannot work properly.
     set(COMPILER_API "${COMPILER_API}" CACHE STRING "Compiler API Identifier" FORCE)
     set(TOOLCHAIN_ID "${TOOLCHAIN_ID}" CACHE STRING "Toolchain Identifier" FORCE)
+
+    ufw_initialise_libc(UFW_LIBC_VARIANT)
+    set(UFW_LIBC_VARIANT "${UFW_LIBC_VARIANT}" CACHE STRING
+      "C Library Implementation Identifier" FORCE)
+
     set(__UFW_ToolchainInitialised 1)
   endif()
 
