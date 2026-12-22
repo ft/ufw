@@ -388,4 +388,9 @@
  */
 #cmakedefine UFW_PRIVATE_ERRNO_OFFSET @UFW_PRIVATE_ERRNO_OFFSET@
 
+/** Indicate the C standard library variant in use. */
+#define UFW_LIBC_VARIANT "@UFW_LIBC_VARIANT@"
+/** Testable marcro for the C standard library variant in use. */
+#define UFW_LIBC_VARIANT_@__UFW_LIBC_VARIANT@ 1
+
 #endif /* INC_UFW_TOOLCHAIN_H */

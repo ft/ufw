@@ -91,6 +91,8 @@ endif()
 
 ufw_full_float_support(UFW_FULL_FLOAT_SUPPORT)
 
+string(TOUPPER ${UFW_LIBC_VARIANT} __UFW_LIBC_VARIANT)
+message("DEBUG: [${__UFW_LIBC_VARIANT}]")
 configure_file("${PROJECT_SOURCE_DIR}/include/ufw/toolchain.h.in"
                "${PROJECT_BINARY_DIR}/include/ufw/toolchain.h" )
 
