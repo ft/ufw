@@ -128,7 +128,7 @@ function(ufw_test_program target)
       ufw_test_setup_cortex_m3(${target})
     elseif (${__UFW_TEST_BUILD} STREQUAL cortex-generic)
       ufw_test_setup_cortex_generic(${target})
-    else()
+    elseif (NOT ${__UFW_TEST_BUILD} STREQUAL native)
       message(WARNING
         "(${target}) Unknown linkable test platform: ${__UFW_TEST_BUILD}")
     endif()
