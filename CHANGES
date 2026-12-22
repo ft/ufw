@@ -2,6 +2,55 @@
   User-visible changes in ufw
 -------------------------------
 
+* v7.0.2 → v7.1.0 (released 2026-12-22):
+
+** New Features
+
+- cmake: Add support for CMake's find_package() system.
+- cmake: Detect libc variant used to build ufw.
+- zephyr: Support building ufw with Zephyr's minimal libc.
+- Add support for building ufw with toolchains that use picolibc.
+- target,cortex-m3: Support picolibc.
+
+** Bugfixes
+
+- zephyr: Improve behaviour with ufw as a zephyr module.
+- cmake,inkscape: Apply SELF_CALL workaround for current inkscape versions. See
+  https://gitlab.com/inkscape/inkscape/-/work_items/4716 for details.
+- misc: Fix a few low-level issues found by very recent clang-tidy.
+
+** Diffstat
+
+    .clang-tidy                             |  7 ++-
+    CMakeLists.txt                          | 60 ++++++++++++++++++------
+    cmake/modules/GenerateGraphics.cmake    | 11 +++--
+    cmake/modules/InitialiseToolchain.cmake | 62 ++++++++++++++++++++++++-
+    cmake/modules/SetupUFW.cmake            | 40 +++++++++++++++-
+    cmake/modules/ToolchainFeatures.cmake   | 10 ++++
+    cmake/modules/UFWTest.cmake             | 36 +++++++++++---
+    doc/pages/cmake.md                      | 45 ++++++++++++++++++
+    include/ufw/binary-format.h             | 54 ++++++++++-----------
+    include/ufw/compat/strings.h            |  6 +++
+    include/ufw/endpoints.h                 | 14 +++---
+    include/ufw/register-protocol.h         |  6 +--
+    include/ufw/toolchain.h.in              | 11 +++++
+    include/ufw/versioned-persistence.h     | 18 +++----
+    share/ufw/cmake/ufw-config.cmake        | 57 +++++++++++++++++++++++
+    src/register-protocol.c                 |  2 +-
+    src/registers/core.c                    | 22 +++++++--
+    src/registers/utilities.c               |  4 +-
+    src/test/memdiff.c                      |  2 +-
+    src/test/tap.c                          |  1 -
+    src/z/driver-spi-text.c                 |  2 +
+    src/z/shell-addons.c                    |  2 +-
+    src/z/slab-allocator.c                  |  2 +
+    target/cortex-m3/init/startup.c         | 17 +++----
+    target/cortex-m3/ld/arm-cortex-qemu.ld  |  5 ++
+    test/z/src/prj.conf                     |  4 ++
+    tools/make-binary-format.scm            |  6 +--
+    27 files changed, 407 insertions(+), 99 deletions(-)
+
+
 * v7.0.1 → v7.0.2 (released 2026-10-12):
 
 ** Bugfixes
