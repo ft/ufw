@@ -96,19 +96,41 @@ function(ufw_target_link_options target)
   endif()
 endfunction()
 
+function(ufw_test_setup_cortex_m3 target)
+  target_sources(${target} PRIVATE
+    ${MICROFRAMEWORK_ROOT}/target/cortex-m3/init/startup.c)
+  target_linker_script(${target}
+    ${MICROFRAMEWORK_ROOT}/target/cortex-m3/ld/arm-cortex-qemu.ld)
+
+  if (UFW_LIBC_VARIANT STREQUAL newlib)
+    ufw_target_link_options(${target} -nostartfiles)
+    newlib_target_spec(${target} rdimon)
+  elseif (UFW_LIBC_VARIANT STREQUAL picolibc)
+    ufw_target_link_options(${target} -nostartfiles --oslib=semihost)
+  else()
+    message(WARNING "(${target}) Unsupported C-library: ${UFW_LIBC_VARIANT}")
+  endif()
+endfunction()
+
+function(ufw_test_setup_cortex_generic target)
+  if (UFW_LIBC_VARIANT STREQUAL newlib)
+    newlib_target_spec(${target} nosys)
+  elseif (UFW_LIBC_VARIANT STREQUAL picolibc)
+    ufw_target_link_options(${target} --oslib=semihost)
+  endif()
+endfunction()
+
 function(ufw_test_program target)
   if (${__UFW_TEST_CAN_LINK_TESTS})
     add_executable(${target} ${ARGN})
 
     if (${__UFW_TEST_BUILD} STREQUAL cortex-m3)
-      ufw_target_link_options(${target} -nostartfiles)
-      target_sources(${target} PRIVATE
-        ${MICROFRAMEWORK_ROOT}/target/cortex-m3/init/startup.c)
-      target_linker_script(${target}
-        ${MICROFRAMEWORK_ROOT}/target/cortex-m3/ld/arm-cortex-qemu.ld)
-      newlib_target_spec(${target} rdimon)
+      ufw_test_setup_cortex_m3(${target})
     elseif (${__UFW_TEST_BUILD} STREQUAL cortex-generic)
-      newlib_target_spec(${target} nosys)
+      ufw_test_setup_cortex_generic(${target})
+    else()
+      message(WARNING
+        "(${target}) Unknown linkable test platform: ${__UFW_TEST_BUILD}")
     endif()
 
   else()
