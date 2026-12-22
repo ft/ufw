@@ -187,7 +187,7 @@ regshow_usage(struct shell *shell)
  *
  * @sideeffects Reads and prints register table data as specified.
  */
-void
+static void
 ufw_shell_regshow(const struct shell *s, size_t argc, char **argv)
 {
     /*

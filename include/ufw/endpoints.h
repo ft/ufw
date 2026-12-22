@@ -143,10 +143,10 @@ struct ufw_ep_retry {
 };
 
 #define EP_RETRY_INIT { .init = NULL, .run = NULL, .ctrl = 0u, .data = NULL }
-#define EP_RETRY_CTRL_OTHER    BITL(0)
-#define EP_RETRY_CTRL_NOTHING  BITL(1)
-#define EP_RETRY_CTRL_EAGAIN   BITL(2)
-#define EP_RETRY_CTRL_EINTR    BITL(3)
+#define EP_RETRY_CTRL_OTHER    BITL(0U)
+#define EP_RETRY_CTRL_NOTHING  BITL(1U)
+#define EP_RETRY_CTRL_EAGAIN   BITL(2U)
+#define EP_RETRY_CTRL_EINTR    BITL(3U)
 
 struct ufw_source {
     DataKind kind;
@@ -286,11 +286,11 @@ void sink_to_buffer(Sink *instance, ByteBuffer *buffer);
  */
 
 /* Common flags */
-#define INSTRUMENTABLE_COMMON_ENABLE_TRACE   BITLL(0)
+#define INSTRUMENTABLE_COMMON_ENABLE_TRACE   BITLL(0U)
 
 /* Error specific flags */
-#define INSTRUMENTABLE_UNTIL_FAILURE  BITLL(0)
-#define INSTRUMENTABLE_UNTIL_SUCCESS  BITLL(1)
+#define INSTRUMENTABLE_UNTIL_FAILURE  BITLL(0U)
+#define INSTRUMENTABLE_UNTIL_SUCCESS  BITLL(1U)
 
 typedef struct ufw_instrumentable_access_stats {
     size_t bytes;

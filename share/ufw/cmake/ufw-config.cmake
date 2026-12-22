@@ -1,3 +1,7 @@
+# Copyright (c) 2026 ufw workers, All rights reserved.
+#
+# Terms for redistribution and use can be found in LICENCE.
+
 macro(ufw_pkg_message)
   if (NOT ufw_FIND_QUIETLY)
     message(${ARGN})

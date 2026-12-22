@@ -10,6 +10,8 @@
 #include <ufw/compiler.h>
 #include <ufw/sx.h>
 
+#include <ufwz/spi-text.h>
+
 #define DT_DRV_COMPAT ufw_spi_text
 
 #define print(fmt, ...) printk("\x1b[0mspi-text: " fmt, __VA_ARGS__)

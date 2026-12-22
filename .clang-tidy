@@ -27,6 +27,7 @@ Checks: >
   -bugprone-easily-swappable-parameters,
   -bugprone-macro-parentheses,
   -bugprone-narrowing-conversions,
+  -bugprone-signed-bitwise,
   -cert-err09-cpp,
   -cert-err61-cpp,
   -clang-analyzer-valist.Uninitialized,
@@ -42,8 +43,11 @@ Checks: >
   -readability-avoid-nested-conditional-operator,
   -readability-else-after-return,
   -readability-identifier-length,
+  -readability-implicit-bool-conversion,
+  -readability-inconsistent-declaration-parameter-name,
   -readability-isolate-declaration,
-  -readability-magic-numbers
+  -readability-magic-numbers,
+  -readability-trailing-comma
 WarningsAsErrors: ''
 HeaderFilterRegex: .
 FormatStyle: file
@@ -271,6 +275,7 @@ CheckOptions:
   readability-identifier-naming.IgnoreMainLikeFunctions: 'false'
   readability-implicit-bool-conversion.AllowIntegerConditions: 'false'
   readability-implicit-bool-conversion.AllowPointerConditions: 'false'
+  readability-implicit-bool-conversion.AllowLogicalOperatorConversion: 'true'
   readability-inconsistent-declaration-parameter-name.IgnoreMacros: 'true'
   readability-inconsistent-declaration-parameter-name.Strict: 'false'
   readability-magic-numbers.IgnoreAllFloatingPointValues: 'false'

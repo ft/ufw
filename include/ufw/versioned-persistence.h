@@ -254,24 +254,24 @@ typedef struct versioned_persistence {
  */
 
 /** Indicate that instance's specification is in meta-data cache */
-#define VP_STATE_META_CACHE_ACTIVE        BIT(0)
+#define VP_STATE_META_CACHE_ACTIVE        BIT(0U)
 /** Indicate if meta-data cache was loaded from storage, rather than spec */
-#define VP_STATE_META_CACHE_FROM_STORAGE  BIT(1)
+#define VP_STATE_META_CACHE_FROM_STORAGE  BIT(1U)
 /** Indicate that a block's meta field could be verified */
-#define VP_STATE_META_CONSISTENT          BIT(2)
+#define VP_STATE_META_CONSISTENT          BIT(2U)
 /** Indicate that a block's payload field could be verified */
-#define VP_STATE_PAYLOAD_CONSISTENT       BIT(3)
+#define VP_STATE_PAYLOAD_CONSISTENT       BIT(3U)
 /** A block's payload is compatible in length and version */
-#define VP_STATE_PAYLOAD_COMPATIBLE       BIT(4)
+#define VP_STATE_PAYLOAD_COMPATIBLE       BIT(4U)
 /** A block's payload is compatible in length */
-#define VP_STATE_LENGTH_COMPATIBLE        BIT(5)
+#define VP_STATE_LENGTH_COMPATIBLE        BIT(5U)
 /** A block's payload is compatible in version */
-#define VP_STATE_VERSION_COMPATIBLE       BIT(6)
+#define VP_STATE_VERSION_COMPATIBLE       BIT(6U)
 
 /** Bit mask to address the meta field of a block */
-#define VP_DATA_META    BIT(0)
+#define VP_DATA_META    BIT(0U)
 /** Bit mask to address the payload field of a block */
-#define VP_DATA_PAYLOAD BIT(1)
+#define VP_DATA_PAYLOAD BIT(1U)
 
 /** Compute the size of a VersionedPersistence section given a payload size */
 #define VP_SECTION_SIZE(n) ((n) + VP_SIZE_META)

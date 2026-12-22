@@ -93,7 +93,6 @@ ufw_test_ok(const char *file, long unsigned int line,
         printf("#   expr: (%s) => false\n#\n", expr);
     }
 
-    va_end(ap);
     return result;
 }
 

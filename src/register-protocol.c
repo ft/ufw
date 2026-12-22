@@ -448,7 +448,7 @@ address_max(uint32_t a, uint32_t b)
 static inline uint32_t
 range_start(const RPRange *b)
 {
-    return (b->address);
+    return b->address;
 }
 
 static inline uint32_t

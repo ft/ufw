@@ -81,7 +81,7 @@ register_table_print(void *fh, const char *prefix, const RegisterTable *t)
 
     r_fprintf(fh, "%s\n%sList of Areas:\n", prefix, prefix);
     AreaHandle area = 0;
-    while ((area < AREA_HANDLE_MAX) && !(is_end_of_areas(t->area + area))) {
+    while ((area < AREA_HANDLE_MAX) && !is_end_of_areas(t->area + area)) {
         RegisterArea *a = t->area + area;
         r_fprintf(fh, "%s  AreaID: %" PRIu16 "\n", prefix, area);
         register_area_print(fh, prefix, a);
@@ -90,7 +90,7 @@ register_table_print(void *fh, const char *prefix, const RegisterTable *t)
 
     r_fprintf(fh, "%s\n%sList of Entries:\n", prefix, prefix);
     RegisterHandle reg = 0;
-    while ((reg < AREA_HANDLE_MAX) && !(is_end_of_entries(t->entry + reg))) {
+    while ((reg < AREA_HANDLE_MAX) && !is_end_of_entries(t->entry + reg)) {
         RegisterEntry *e = t->entry + reg;
         r_fprintf(fh, "%s  RegisterEntryID: %" PRIu32 "\n", prefix, reg);
         register_entry_print(fh, prefix, e);

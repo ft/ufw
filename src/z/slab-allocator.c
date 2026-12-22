@@ -6,6 +6,8 @@
 
 #include <zephyr/kernel.h>
 
+#include <ufwz/slab-allocator.h>
+
 int
 ufwz_slab_alloc(void *driver, void **memory)
 {

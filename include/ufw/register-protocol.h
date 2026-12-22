@@ -39,9 +39,9 @@ extern BlockAllocator rp_default_allocator;
 
 #define RP_DEFAULT_BUFFER_SIZE 128ULL
 
-#define RP_OPT_WORD_SIZE_16     BIT(0)
-#define RP_OPT_WITH_HEADER_CRC  BIT(1)
-#define RP_OPT_WITH_PAYLOAD_CRC BIT(2)
+#define RP_OPT_WORD_SIZE_16     BIT(0U)
+#define RP_OPT_WITH_HEADER_CRC  BIT(1U)
+#define RP_OPT_WITH_PAYLOAD_CRC BIT(2U)
 
 typedef enum RPFrameType {
     RP_FRAME_INVALID        = -1,

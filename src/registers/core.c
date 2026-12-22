@@ -100,7 +100,7 @@ static RegisterAccess register_setx(
 /* Block write utilities */
 static RegisterAccess ra_writeable(
     RegisterTable *t, RegisterAddress addr, RegisterOffset n);
-RegisterAccess ra_malformed_write(
+static RegisterAccess ra_malformed_write(
     RegisterTable *t, RegisterAddress addr, RegisterOffset n,
     RegisterAtom *buf);
 
@@ -372,7 +372,7 @@ rds_f64_des(const RegisterAtom *r, RegisterValue *v, const bool bigendian)
 #endif /* UFW_FULL_FLOAT_SUPPORT */
 }
 
-const RegisterSerDes rds_serdes[] = {
+static const RegisterSerDes rds_serdes[] = {
     [REG_TYPE_INVALID] = { rds_invalid_ser, rds_invalid_des },
     [REG_TYPE_UINT16]  = { rds_u16_ser,     rds_u16_des },
     [REG_TYPE_UINT32]  = { rds_u32_ser,     rds_u32_des },
@@ -386,7 +386,7 @@ const RegisterSerDes rds_serdes[] = {
 
 #define rs(t) (sizeof(t) / sizeof(RegisterAtom))
 
-const size_t rds_size[] = {
+static const size_t rds_size[] = {
     [REG_TYPE_INVALID] = 0,
     [REG_TYPE_UINT16]  = rs(uint16_t), /* NOLINT */
     [REG_TYPE_UINT32]  = rs(uint32_t),
@@ -1656,8 +1656,8 @@ register_mcopy(RegisterTable *t, AreaHandle dst, AreaHandle src)
         return rv;
     }
 
-    RegisterArea *da = &(t->area[dst]);
-    RegisterArea *sa = &(t->area[src]);
+    RegisterArea *da = &t->area[dst];
+    RegisterArea *sa = &t->area[src];
     const size_t n = (da->size < sa->size) ? da->size : sa->size;
 
     if ((t->area[dst].mem != NULL) && (t->area[src].mem != NULL)) {

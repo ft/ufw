@@ -358,7 +358,7 @@ rundiff(struct diffstate *diff, struct difference *A, struct difference *B)
         /* Why the +1? Well, skipping lines is indicated by a line containing
          * "[...]". If we'd *only* be skipping one single like, though, we
          * might as well print it, too. */
-        const size_t limit = diff->columns*(1 + 2*diff->context);
+        const size_t limit = diff->columns*(1 + (2*diff->context));
         if (distance <= limit) {
             const size_t offset = A->lineoffset+diff->columns;
             const size_t lines = distance/diff->columns;

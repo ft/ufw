@@ -257,7 +257,7 @@ A sub-expression looks like this ((value & mask) OPERATOR shift).
 The tabular alignment is handed in as arguments to the generator function."
   (lambda (mask op shift)
     (if (zero? shift)
-        (format #f "((~a & 0x~v,'0x~a))" sym (bits->digits bits) mask suffix)
+        (format #f "(~a & 0x~v,'0x~a)" sym (bits->digits bits) mask suffix)
         (format #f "((~a & 0x~v,'0x~a) ~a ~vdU)"
                 sym (bits->digits bits) mask suffix op shift-align shift))))
 
@@ -623,8 +623,8 @@ bf_ref_~a~d~a(const void *ptr)
                             type short width endian
                             const-prefix typewidth typewidth width endian)
                     (when with-sign-adjust?
-                      (format #t "    if (BIT_ISSET(data.u~d, BIT~a(~d))) {
-        data.u~d |= BIT~a_ONES(~d, ~d);
+                      (format #t "    if (BIT_ISSET(data.u~d, BIT~a(~dU))) {
+        data.u~d |= BIT~a_ONES(~dU, ~dU);
     }
 "
                               typewidth bit-suffix (1- width)

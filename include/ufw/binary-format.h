@@ -192,7 +192,7 @@ static inline uint32_t
 bf_swap24(const uint32_t value)
 {
     return ( ((value & 0xff0000UL) >> 16U)
-           | ((value & 0x00ff00UL))
+           | (value & 0x00ff00UL)
            | ((value & 0x0000ffUL) << 16U));
 }
 
@@ -234,7 +234,7 @@ bf_swap40(const uint64_t value)
 {
     return ( ((value & 0xff00000000ULL) >> 32U)
            | ((value & 0x00ff000000ULL) >> 16U)
-           | ((value & 0x0000ff0000ULL))
+           | (value & 0x0000ff0000ULL)
            | ((value & 0x000000ff00ULL) << 16U)
            | ((value & 0x00000000ffULL) << 32U));
 }
@@ -276,7 +276,7 @@ bf_swap56(const uint64_t value)
     return ( ((value & 0xff000000000000ULL) >> 48U)
            | ((value & 0x00ff0000000000ULL) >> 32U)
            | ((value & 0x0000ff00000000ULL) >> 16U)
-           | ((value & 0x000000ff000000ULL))
+           | (value & 0x000000ff000000ULL)
            | ((value & 0x00000000ff0000ULL) << 16U)
            | ((value & 0x0000000000ff00ULL) << 32U)
            | ((value & 0x000000000000ffULL) << 48U));
@@ -983,8 +983,8 @@ static inline int32_t
 bf_ref_s24n(const void *ptr)
 {
     union bf_convert32 data = { .u32 = bf_ref_u24n(ptr) };
-    if (BIT_ISSET(data.u32, BITL(23))) {
-        data.u32 |= BITL_ONES(8, 24);
+    if (BIT_ISSET(data.u32, BITL(23U))) {
+        data.u32 |= BITL_ONES(8U, 24U);
     }
     return data.s32;
 }
@@ -1026,8 +1026,8 @@ static inline int64_t
 bf_ref_s40n(const void *ptr)
 {
     union bf_convert64 data = { .u64 = bf_ref_u40n(ptr) };
-    if (BIT_ISSET(data.u64, BITLL(39))) {
-        data.u64 |= BITLL_ONES(24, 40);
+    if (BIT_ISSET(data.u64, BITLL(39U))) {
+        data.u64 |= BITLL_ONES(24U, 40U);
     }
     return data.s64;
 }
@@ -1050,8 +1050,8 @@ static inline int64_t
 bf_ref_s48n(const void *ptr)
 {
     union bf_convert64 data = { .u64 = bf_ref_u48n(ptr) };
-    if (BIT_ISSET(data.u64, BITLL(47))) {
-        data.u64 |= BITLL_ONES(16, 48);
+    if (BIT_ISSET(data.u64, BITLL(47U))) {
+        data.u64 |= BITLL_ONES(16U, 48U);
     }
     return data.s64;
 }
@@ -1074,8 +1074,8 @@ static inline int64_t
 bf_ref_s56n(const void *ptr)
 {
     union bf_convert64 data = { .u64 = bf_ref_u56n(ptr) };
-    if (BIT_ISSET(data.u64, BITLL(55))) {
-        data.u64 |= BITLL_ONES(8, 56);
+    if (BIT_ISSET(data.u64, BITLL(55U))) {
+        data.u64 |= BITLL_ONES(8U, 56U);
     }
     return data.s64;
 }
@@ -1136,8 +1136,8 @@ static inline int32_t
 bf_ref_s24l(const void *ptr)
 {
     union bf_convert32 data = { .u32 = bf_ref_u24l(ptr) };
-    if (BIT_ISSET(data.u32, BITL(23))) {
-        data.u32 |= BITL_ONES(8, 24);
+    if (BIT_ISSET(data.u32, BITL(23U))) {
+        data.u32 |= BITL_ONES(8U, 24U);
     }
     return data.s32;
 }
@@ -1179,8 +1179,8 @@ static inline int64_t
 bf_ref_s40l(const void *ptr)
 {
     union bf_convert64 data = { .u64 = bf_ref_u40l(ptr) };
-    if (BIT_ISSET(data.u64, BITLL(39))) {
-        data.u64 |= BITLL_ONES(24, 40);
+    if (BIT_ISSET(data.u64, BITLL(39U))) {
+        data.u64 |= BITLL_ONES(24U, 40U);
     }
     return data.s64;
 }
@@ -1203,8 +1203,8 @@ static inline int64_t
 bf_ref_s48l(const void *ptr)
 {
     union bf_convert64 data = { .u64 = bf_ref_u48l(ptr) };
-    if (BIT_ISSET(data.u64, BITLL(47))) {
-        data.u64 |= BITLL_ONES(16, 48);
+    if (BIT_ISSET(data.u64, BITLL(47U))) {
+        data.u64 |= BITLL_ONES(16U, 48U);
     }
     return data.s64;
 }
@@ -1227,8 +1227,8 @@ static inline int64_t
 bf_ref_s56l(const void *ptr)
 {
     union bf_convert64 data = { .u64 = bf_ref_u56l(ptr) };
-    if (BIT_ISSET(data.u64, BITLL(55))) {
-        data.u64 |= BITLL_ONES(8, 56);
+    if (BIT_ISSET(data.u64, BITLL(55U))) {
+        data.u64 |= BITLL_ONES(8U, 56U);
     }
     return data.s64;
 }
@@ -1289,8 +1289,8 @@ static inline int32_t
 bf_ref_s24b(const void *ptr)
 {
     union bf_convert32 data = { .u32 = bf_ref_u24b(ptr) };
-    if (BIT_ISSET(data.u32, BITL(23))) {
-        data.u32 |= BITL_ONES(8, 24);
+    if (BIT_ISSET(data.u32, BITL(23U))) {
+        data.u32 |= BITL_ONES(8U, 24U);
     }
     return data.s32;
 }
@@ -1332,8 +1332,8 @@ static inline int64_t
 bf_ref_s40b(const void *ptr)
 {
     union bf_convert64 data = { .u64 = bf_ref_u40b(ptr) };
-    if (BIT_ISSET(data.u64, BITLL(39))) {
-        data.u64 |= BITLL_ONES(24, 40);
+    if (BIT_ISSET(data.u64, BITLL(39U))) {
+        data.u64 |= BITLL_ONES(24U, 40U);
     }
     return data.s64;
 }
@@ -1356,8 +1356,8 @@ static inline int64_t
 bf_ref_s48b(const void *ptr)
 {
     union bf_convert64 data = { .u64 = bf_ref_u48b(ptr) };
-    if (BIT_ISSET(data.u64, BITLL(47))) {
-        data.u64 |= BITLL_ONES(16, 48);
+    if (BIT_ISSET(data.u64, BITLL(47U))) {
+        data.u64 |= BITLL_ONES(16U, 48U);
     }
     return data.s64;
 }
@@ -1380,8 +1380,8 @@ static inline int64_t
 bf_ref_s56b(const void *ptr)
 {
     union bf_convert64 data = { .u64 = bf_ref_u56b(ptr) };
-    if (BIT_ISSET(data.u64, BITLL(55))) {
-        data.u64 |= BITLL_ONES(8, 56);
+    if (BIT_ISSET(data.u64, BITLL(55U))) {
+        data.u64 |= BITLL_ONES(8U, 56U);
     }
     return data.s64;
 }

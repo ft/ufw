@@ -24,6 +24,9 @@
 #include <string.h>
 #include <ufw/toolchain.h>
 
+/* NOLINTBEGIN(readability-redundant-declaration) */
+/* NOLINTBEGIN(readability-named-parameter) */
+
 #ifdef __cplusplus
 extern "C" {
 #endif /* __cplusplus */
@@ -39,6 +42,9 @@ size_t strlcpy(char *, const char *, size_t);
 #ifndef UFW_COMPAT_HAVE_STRNLEN
 size_t strnlen(const char *, size_t);
 #endif /* !UFW_COMPAT_HAVE_STRNLEN */
+
+/* NOLINTEND(readability-named-parameter) */
+/* NOLINTEND(readability-redundant-declaration) */
 
 #ifdef __cplusplus
 }
