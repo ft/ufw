@@ -18,9 +18,11 @@
 /* Prototype for user-supplied code; definition is *not* part of this file. */
 int main(void);
 
+#ifdef UFW_LIBC_VARIANT_NEWLIB
 /* This is newlib's callback that enables stdio via semihosting. This startup
  * file enables this by default before running the main sub-routine. */
 void initialise_monitor_handles(void);
+#endif /* UFW_LIBC_VARIANT_NEWLIB */
 
 /*
  * Addresses defined in linker script
@@ -66,7 +68,7 @@ void _ufw_isr_system_tick(void)     WEAK_ALIAS(_ufw_isr_fallback);
 #define __RESERVED_ENTRY__ NULL
 
 /* Stack top and vector handler table */
-union _ufw_vector_entry vector_table[] SECTION(".vector_table") = {
+const union _ufw_vector_entry vector_table[] SECTION(".vector_table") = {
     /* Initial value of stack-pointer: */
     [ 0] = { .address = &_stack_top          },
     /* Main entry-point that gets run as soon as possible after system
@@ -145,14 +147,13 @@ _ufw_system_start(void) {
     memcpy(&_start_data, &__src_data, databytes);
     memset(&_start_bss, 0, bssbytes);
 
-    /*
-     * Initialise semihosting for easy program output from qemu.
-     *
-     * Soft-reset system after main is done. If you use -no-reboot with qemu,
-     * you can effectively use qemu to run cortex-m3 binaries from the command
-     * line.
-     */
+#ifdef UFW_LIBC_VARIANT_NEWLIB
+    /* Initialise semihosting for easy program output from qemu. */
     initialise_monitor_handles();
+#endif /* UFW_LIBC_VARIANT_NEWLIB */
     main();
+    /* Soft-reset system after main is done. If you use -no-reboot with qemu,
+     * you can effectively use qemu to run cortex-m3 binaries from the command
+     * line. */
     _ufw_system_reset();
 }

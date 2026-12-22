@@ -112,11 +112,16 @@ SECTIONS {
          * extern char end asm("end"); // Defined by the linker.
          *
          * So without defining ‘end’ we would get a linker error.
+         *
+         * Also, newline wants _heap_* symbols, picolibc wants __heap_*.
+         * So this provides both.
          */
         PROVIDE(end = .);
         PROVIDE(_heap_start = end );
+        PROVIDE(__heap_start = end );
         . += heap_size;
         PROVIDE(_heap_end = .);
+        PROVIDE(__heap_end = .);
     } >MEMORY_HEAP
 
     .ARM.attributes 0 : {
