@@ -800,6 +800,72 @@ t_block_access(void)
 }
 
 static void
+t_block_write_partial(void)
+{
+    /* The limit requires the upper two atoms of the register to be zero. */
+    RegisterTable t = {
+        .area = (RegisterArea[]) {
+            MEMORY_AREA(0x0000UL, 0x04UL),
+            REGISTER_AREA_END
+        },
+        .entry = (RegisterEntry[]) {
+            REG_U64MAX(0, 0x0000UL, 0xffffffffULL, 0ULL),
+            REGISTER_ENTRY_END
+        }
+    };
+    RegisterAtom one[1];
+    RegisterValue cur;
+
+    bf_set_u16l(one, 1U);
+
+    RegisterInit success = register_init(&t);
+    cmp_code(success.code, ==, REG_INIT_SUCCESS,
+             "partial-write: table initialises");
+
+    /* Blocks that start inside of a register, and end inside or with it. */
+    RegisterAccess a = register_block_write(&t, 0x1, 1, one);
+    cmp_code(a.code, ==, REG_ACCESS_SUCCESS,
+             "partial-write: valid atom inside of register succeeds");
+    a = register_block_write(&t, 0x2, 1, one);
+    cmp_code(a.code, ==, REG_ACCESS_RANGE,
+             "partial-write: invalid atom inside of register fails");
+    a = register_block_write(&t, 0x3, 1, one);
+    cmp_code(a.code, ==, REG_ACCESS_RANGE,
+             "partial-write: invalid atom at end of register fails");
+
+    register_get(&t, 0, &cur);
+    unless (ok(cur.value.u64 == 0x10000ULL,
+               "partial-write: only the valid atom was written")) {
+        pru64(cur.value.u64, 0x10000ULL);
+    }
+}
+
+static void
+t_block_read_unreadable(void)
+{
+    RegisterTable t = {
+        .area = (RegisterArea[]) {
+            MEMORY_AREA_WO(0x0000UL, 0x04UL),
+            REGISTER_AREA_END
+        },
+        .entry = (RegisterEntry[]) {
+            REGISTER_ENTRY_END
+        }
+    };
+    RegisterAtom buf[] = { 1U, 2U, 3U, 4U };
+    const RegisterAtom expect[] = { 0U, 0U, 3U, 4U };
+
+    RegisterInit success = register_init(&t);
+    cmp_code(success.code, ==, REG_INIT_SUCCESS,
+             "read-unreadable: table initialises");
+    RegisterAccess a = register_block_read(&t, 0x2, 2, buf);
+    cmp_code(a.code, ==, REG_ACCESS_SUCCESS,
+             "read-unreadable: read from inside of area succeeds");
+    cmp_mem(buf, expect, sizeof(buf),
+            "read-unreadable: exactly the requested atoms are zero");
+}
+
+static void
 t_hexstring(void)
 {
     char *sha1 = "123456789abcdef";
@@ -1160,7 +1226,7 @@ t_bit_operations(void)
 int
 main(UNUSED int argc, UNUSED char *argv[])
 {
-    plan(3+1+1+4+16+54+(7*18)+15+26+3+3+2+11+6+5+4+27);
+    plan(3+1+1+4+16+54+(7*18)+15+26+5+3+3+3+2+11+6+5+4+27);
     t_invalid_tables();    /*  3 */
     t_trivial_success();   /*  1 */
     t_trivial_fail();      /*  1 */
@@ -1176,6 +1242,8 @@ main(UNUSED int argc, UNUSED char *argv[])
     t_f32_regs();          /* 18 */
     t_f32_abnormal();      /* 15 */
     t_block_access();      /* 26 */
+    t_block_write_partial();   /*  5 */
+    t_block_read_unreadable(); /*  3 */
     t_hexstring();         /*  3 */
     t_sanitise();          /*  3 */
     t_iterate_empty();     /*  2 */

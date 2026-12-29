@@ -796,7 +796,7 @@ ra_malformed_write(RegisterTable *t, RegisterAddress addr,
             /* This can only happen with the first entry the block touches. */
             bs = 0ULL;
             rs = addr - e->address;
-            rlen -= rs - 1;
+            rlen -= rs;
         } else {
             bs = e->address - addr;
             rs = 0ULL;
@@ -804,7 +804,7 @@ ra_malformed_write(RegisterTable *t, RegisterAddress addr,
 
         if (end > last) {
             /* This can only happen with the last entry the block touches. */
-            rlen -= bs + size - n;
+            rlen -= end - last;
         }
 
         /* Fetch the entire memory of where the old entry is stored */
@@ -1434,7 +1434,7 @@ register_block_read_unsafe(RegisterTable *t, RegisterAddress addr,
             }
         } else {
             /* Memory that can't be read reads back zeroes */
-            memset(buf + offset, 0, sizeof(RegisterAtom) * readn);
+            memset(buf, 0, sizeof(RegisterAtom) * readn);
         }
 
         buf += readn;
