@@ -245,7 +245,7 @@ typedef int(*registerCallback)(RegisterTable*, RegisterHandle, void*);
 
 #define CUSTOM_AREA(R,W,A,S) MAKE_CUSTOM_AREA(R,W,A,S,REG_AF_RW)
 #define CUSTOM_AREA_RO(R,A,S) MAKE_CUSTOM_AREA(R,NULL,A,S,REG_AF_READABLE)
-#define CUSTOM_AREA_WO(W,A,S) MAKE_CUSTOM_AREA(NULL,W,S,REG_AF_WRITEABLE)
+#define CUSTOM_AREA_WO(W,A,S) MAKE_CUSTOM_AREA(NULL,W,A,S,REG_AF_WRITEABLE)
 
 #define MAKE_MEMORY_AREA(ADDR,SIZE,FLAGS)   \
     { .read  = reg_mem_read,                \
