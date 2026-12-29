@@ -1157,10 +1157,49 @@ t_bit_operations(void)
        "bit-opts: clear: Bit pattern correct: u64");
 }
 
+static RegisterAtom custom_area_wo_mem[0x04];
+
+static RegisterAccess
+custom_area_wo_write(UNUSED RegisterArea *a, const RegisterAtom *src,
+                     RegisterOffset offset, RegisterOffset n)
+{
+    RegisterAccess rv = REG_ACCESS_RESULT_INIT;
+    memcpy(custom_area_wo_mem + offset, src, n * sizeof(RegisterAtom));
+    return rv;
+}
+
+static void
+t_custom_area_wo(void)
+{
+    RegisterTable t = {
+        .area = (RegisterArea[]) {
+            CUSTOM_AREA_WO(custom_area_wo_write, 0x1000UL, 0x04UL),
+            REGISTER_AREA_END
+        },
+        .entry = (RegisterEntry[]) {
+            REGISTER_ENTRY_END
+        }
+    };
+    RegisterAtom buf[] = { 1U, 2U };
+    const RegisterAtom written[] = { 0U, 0U, 1U, 2U };
+    const RegisterAtom zero[] = { 0U, 0U };
+
+    RegisterInit success = register_init(&t);
+    cmp_code(success.code, ==, REG_INIT_SUCCESS,
+             "custom-area-wo: table initialises");
+    RegisterAccess a = register_block_write(&t, 0x1002, 2, buf);
+    cmp_code(a.code, ==, REG_ACCESS_SUCCESS, "custom-area-wo: write succeeds");
+    cmp_mem(custom_area_wo_mem, written, sizeof(written),
+            "custom-area-wo: data ends up at the correct offset");
+    a = register_block_read(&t, 0x1000, 2, buf);
+    cmp_code(a.code, ==, REG_ACCESS_SUCCESS, "custom-area-wo: read succeeds");
+    cmp_mem(buf, zero, sizeof(zero), "custom-area-wo: area reads as zeroes");
+}
+
 int
 main(UNUSED int argc, UNUSED char *argv[])
 {
-    plan(3+1+1+4+16+54+(7*18)+15+26+3+3+2+11+6+5+4+27);
+    plan(3+1+1+4+16+54+(7*18)+15+26+3+3+2+11+6+5+4+27+5);
     t_invalid_tables();    /*  3 */
     t_trivial_success();   /*  1 */
     t_trivial_fail();      /*  1 */
@@ -1184,5 +1223,6 @@ main(UNUSED int argc, UNUSED char *argv[])
     t_reg_entry_pointer(); /*  5 */
     t_big_endian();        /*  4 */
     t_bit_operations();    /* 27 */
+    t_custom_area_wo();    /*  5 */
     return EXIT_SUCCESS;
 }
